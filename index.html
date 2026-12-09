@@ -362,18 +362,17 @@
   .tree-file:hover { background: rgba(212,165,72,0.05); color: var(--gold); }
   .tree-file .file-icon { font-size: 14px; }
 
+  /* Beyond the Code: quiet labelled blocks (same language as Scholarships / Research interests) */
   .beyond-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
-  .beyond-card{ padding:44px;border-radius:16px;border:1px solid var(--line); background:linear-gradient(160deg,var(--surface),var(--bg-2)); position:relative;overflow:hidden; }
-  .beyond-card.athletics::before{ content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px; background:radial-gradient(circle,rgba(212,165,72,0.15),transparent 70%); }
-  .beyond-card.military::before{ content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px; background:radial-gradient(circle,rgba(212,165,72,0.08),transparent 70%); }
-  .beyond-card .icon-large{font-size:32px;margin-bottom:24px;display:block;}
-  .beyond-card.athletics .icon-large{color:var(--gold)}
-  .beyond-card.military .icon-large{color:var(--gold-soft)}
-  .beyond-card h3{font-size:26px;margin-bottom:16px;font-family:'Fraunces',serif}
-  .beyond-card p{font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:16px}
-  .medals{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-  .medal{ padding:8px 14px;background:rgba(212,165,72,0.1);border:1px solid rgba(212,165,72,0.2); border-radius:100px;font-family:'IBM Plex Mono',monospace;font-size:11px; color:var(--gold-soft);letter-spacing:0.05em; }
-  .medal i{color:var(--gold);margin-right:6px}
+  .beyond-card{padding-top:24px;border-top:1px solid var(--line);}
+  .beyond-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+  .beyond-label::before{content:'';width:32px;height:1px;background:var(--teal)}
+  .beyond-card h3{font-size:20px;font-weight:500;margin-bottom:10px;display:flex;align-items:baseline;gap:12px;}
+  .beyond-card h3 i{width:14px;text-align:center;font-size:13px;color:var(--gold);opacity:0.8;}
+  .beyond-card p{font-size:14px;color:var(--ink-soft);line-height:1.7;}
+  .medals{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;}
+  .medal{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);white-space:nowrap;}
+  .medal i{font-size:11px;color:var(--gold);opacity:0.8;margin-right:6px}
 
   .contact{ text-align:center;padding:140px 5vw; background:radial-gradient(ellipse at center,rgba(212,165,72,0.08),transparent 60%); }
   .contact h2{font-size:clamp(40px,7vw,90px);margin-bottom:30px}
@@ -1034,9 +1033,9 @@
       <div class="eyebrow reveal">07 — Beyond the Code</div>
       <h2 class="reveal">Athletics, <span class="em">service</span>, and more.</h2>
       <div class="beyond-grid">
-        <div class="beyond-card athletics reveal">
-          <i class="fas fa-running icon-large"></i>
-          <h3>Former National Athlete · Cyprus</h3>
+        <div class="beyond-card reveal">
+          <div class="beyond-label">Athletics</div>
+          <h3><i class="fas fa-running"></i>Former National Athlete · Cyprus</h3>
           <p>I represented the Cyprus National Athletics Team in international competitions across all age categories. I am a Pancyprian champion and gold medalist in hurdles and sprint events. Though no longer competing actively, the discipline and precision from the track continue to drive my research and engineering.</p>
           <div class="medals">
             <span class="medal"><i class="fas fa-medal"></i> 100m · Gold</span>
@@ -1046,13 +1045,13 @@
             <span class="medal"><i class="fas fa-flag"></i> International Caps</span>
           </div>
         </div>
-        <div class="beyond-card military reveal">
-          <i class="fas fa-shield-halved icon-large"></i>
-          <h3>Military Service</h3>
+        <div class="beyond-card reveal">
+          <div class="beyond-label">Service</div>
+          <h3><i class="fas fa-shield-halved"></i>Military Service</h3>
           <p>Served 14 months in the technical department of the Cypriot National Guard. A formative chapter that sharpened precision, discipline, and the ability to operate under constraints — qualities that translate directly into research and engineering.</p>
           <div class="medals">
-            <span class="medal" style="background:rgba(212,165,72,0.08);border-color:rgba(212,165,72,0.2);color:var(--gold-soft)"><i class="fas fa-wrench" style="color:var(--gold-soft)"></i> Technical Department</span>
-            <span class="medal" style="background:rgba(212,165,72,0.08);border-color:rgba(212,165,72,0.2);color:var(--gold-soft)"><i class="fas fa-calendar" style="color:var(--gold-soft)"></i> Jul 2019 — Sep 2020</span>
+            <span class="medal"><i class="fas fa-wrench"></i> Technical Department</span>
+            <span class="medal"><i class="fas fa-calendar"></i> Jul 2019 — Sep 2020</span>
           </div>
         </div>
       </div>
