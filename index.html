@@ -64,23 +64,80 @@
 <meta name="twitter:image" content="https://andreaspanayi8.github.io/coursework-archive/og-image.png" />
 <meta name="twitter:image:alt" content="AP monogram — Andreas Panayi, Theoretical Computer Scientist &amp; Systems Engineer" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Fraunces.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/IBMPlexSans.woff2" />
 <style>
+  /* Fonts are served from fonts/ (licences: fonts/LICENSES.txt) */
+  @font-face{font-family:'Fraunces';font-weight:300 900;font-display:swap;src:url(fonts/Fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'IBM Plex Sans';font-weight:300 600;font-display:swap;src:url(fonts/IBMPlexSans.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'IBM Plex Mono';font-weight:300;font-display:swap;src:url(fonts/IBMPlexMono-300.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fonts/IBMPlexMono-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
+  /* Icons: only the Font Awesome icons this page uses. After adding a new one, run: python3 fonts/build_icons.py */
+  @font-face{font-family:'Icons Solid';font-weight:900;font-display:block;src:url(fonts/icons-solid.woff2) format('woff2');}
+  @font-face{font-family:'Icons Brands';font-weight:400;font-display:block;src:url(fonts/icons-brands.woff2) format('woff2');}
+  .fas,.fab{display:inline-block;font-style:normal;font-variant:normal;line-height:1;text-rendering:auto;-webkit-font-smoothing:antialiased}
+  .fas{font-family:'Icons Solid';font-weight:900} .fab{font-family:'Icons Brands';font-weight:400}
+  /* icons:start */
+  .fa-award::before{content:"\f559"}
+  .fa-bars::before{content:"\f0c9"}
+  .fa-book::before{content:"\f02d"}
+  .fa-briefcase::before{content:"\f0b1"}
+  .fa-calendar::before{content:"\f133"}
+  .fa-chevron-right::before{content:"\f054"}
+  .fa-circle-half-stroke::before{content:"\f042"}
+  .fa-code::before{content:"\f121"}
+  .fa-database::before{content:"\f1c0"}
+  .fa-download::before{content:"\f019"}
+  .fa-envelope::before{content:"\f0e0"}
+  .fa-external-link-alt::before{content:"\f35d"}
+  .fa-file-arrow-down::before{content:"\f56d"}
+  .fa-file-code::before{content:"\f1c9"}
+  .fa-file-image::before{content:"\f1c5"}
+  .fa-file-lines::before{content:"\f15c"}
+  .fa-file-pdf::before{content:"\f1c1"}
+  .fa-file::before{content:"\f15b"}
+  .fa-flag::before{content:"\f024"}
+  .fa-folder-tree::before{content:"\f802"}
+  .fa-folder::before{content:"\f07b"}
+  .fa-github::before{content:"\f09b"}
+  .fa-graduation-cap::before{content:"\f19d"}
+  .fa-house::before{content:"\f015"}
+  .fa-language::before{content:"\f1ab"}
+  .fa-laptop-code::before{content:"\f5fc"}
+  .fa-layer-group::before{content:"\f5fd"}
+  .fa-link::before{content:"\f0c1"}
+  .fa-linkedin::before{content:"\f08c"}
+  .fa-location-dot::before{content:"\f3c5"}
+  .fa-medal::before{content:"\f5a2"}
+  .fa-moon::before{content:"\f186"}
+  .fa-orcid::before{content:"\f8d2"}
+  .fa-paper-plane::before{content:"\f1d8"}
+  .fa-phone::before{content:"\f095"}
+  .fa-plus::before{content:"\2b"}
+  .fa-running::before{content:"\f70c"}
+  .fa-search::before{content:"\f002"}
+  .fa-shield-halved::before{content:"\f3ed"}
+  .fa-sun::before{content:"\f185"}
+  .fa-terminal::before{content:"\f120"}
+  .fa-times::before{content:"\f00d"}
+  .fa-user::before{content:"\f007"}
+  .fa-wrench::before{content:"\f0ad"}
+  /* icons:end */
+
   :root{
     --bg:#0a0d14; --bg-2:#0e1219; --surface:#141925; --surface-2:#1a2030;
-    --ink:#ece6d6; --ink-soft:#c8c2b1; --muted:#7c7866;
+    --ink:#ece6d6; --ink-soft:#c8c2b1; --muted:#86826e;
     --line:rgba(236,230,214,0.08); --line-strong:rgba(236,230,214,0.15);
     --gold:#d4a548; --gold-soft:#e8c579; --teal:#6ba4b8; --rust:#c2613f; --green:#4db8a8; --green-soft:#5ecfbe;
     --shadow:0 30px 80px rgba(0,0,0,0.5);
   }
   [data-theme="light"]{
     --bg:#f4f1ea; --bg-2:#eae6dc; --surface:#ffffff; --surface-2:#f9f6ee;
-    --ink:#1a1f2c; --ink-soft:#3c4252; --muted:#76705f;
+    --ink:#1a1f2c; --ink-soft:#3c4252; --muted:#6d6758;
     --line:rgba(26,31,44,0.1); --line-strong:rgba(26,31,44,0.2);
-    --gold:#a87a22; --gold-soft:#8a6418; --teal:#2c5868; --rust:#a14a2e; --green:#1a8a7c; --green-soft:#2aaa9c;
+    --gold:#86611b; --gold-soft:#8a6418; --teal:#2c5868; --rust:#a14a2e; --green:#1a8a7c; --green-soft:#2aaa9c;
     --shadow:0 30px 60px rgba(0,0,0,0.08);
   }
   *{box-sizing:border-box;margin:0;padding:0} html{scroll-behavior:smooth}
@@ -269,8 +326,8 @@
   .timeline::before{content:'';position:absolute;left:8px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--gold),transparent);}
   .tl-item{position:relative;padding-bottom:60px;transition:all .4s ease;}
   .tl-item:last-child{padding-bottom:0} .tl-item.hidden{display:none}
-  .tl-item::before{content:'';position:absolute;left:-39px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(212,165,72,0.1);}
-  .tl-item::after{content:'';position:absolute;left:-32px;top:13px;width:24px;height:1px;background:var(--line);}
+  .tl-item::before{content:'';position:absolute;left:-40px;top:6px;box-sizing:border-box;width:17px;height:17px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(212,165,72,0.1);}
+  .tl-item::after{content:'';position:absolute;left:-23px;top:14px;width:14px;height:1px;background:var(--line);}
   .tl-date{ font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold); letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px; }
   .tl-title{ font-family:'Fraunces',serif;font-size:22px;font-weight:500;margin-bottom:4px }
   .tl-org{ font-size:13px;color:var(--teal);font-family:'IBM Plex Mono',monospace;margin-bottom:14px }
@@ -291,44 +348,41 @@
   .pub-authors .me{color:var(--gold);font-weight:500}
   .pub-venue{ font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal); letter-spacing:0.1em;text-transform:uppercase; }
   .pub-abstract{ max-height:0;overflow:hidden;transition:max-height .4s ease, margin .4s ease; font-size:14px;color:var(--ink-soft);line-height:1.6; }
-  .pub-card.expanded .pub-abstract{max-height:400px;margin-top:14px;}
+  .pub-card.expanded .pub-abstract{max-height:900px;margin-top:14px;}
   .pub-link { display: inline-block; margin-top: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; }
   .pub-link + .pub-link { margin-left: 20px; }
-  .pub-status{ font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:7px 14px; border-radius:100px;letter-spacing:0.1em;text-transform:uppercase; height:fit-content; white-space:nowrap; color:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.25); }
-  .pub-status.accepted{background:#2e9a57;border:1px solid #3fbf6f}
-  .pub-status.writing{background:#5f636b;border:1px solid #80858e}
+  button.pub-link { background: none; font-weight: inherit; border-width: 0 0 1px; border-radius: 0; padding: 0 0 2px; line-height: inherit; cursor: pointer; }
+  .pub-status{ font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;line-height:29px;color:var(--muted); }
+  .pub-status.accepted{color:var(--gold)}
+  .pub-status.accepted::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:9px;vertical-align:middle;position:relative;top:-1px;}
 
-  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .project{ padding:36px;border:1px solid var(--line);border-radius:16px; background:var(--surface);position:relative;overflow:hidden; transition:all .4s;cursor:pointer; }
-  .project::before{ content:'';position:absolute;top:0;left:0;right:0;height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-soft)); transform:scaleX(0);transform-origin:left;transition:transform .4s; }
-  .project:hover::before{transform:scaleX(1)}
-  .project:hover{transform:translateY(-4px);border-color:rgba(212,165,72,0.2)}
-  .project .num{ font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--teal); letter-spacing:0.15em;margin-bottom:18px; }
-  .project h3{font-size:24px;margin-bottom:10px}
-  .project .stack{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0;}
-  .project .stack span{ font-family:'IBM Plex Mono',monospace;font-size:10px; padding:4px 8px;background:rgba(212,165,72,0.08); color:var(--gold-soft);border-radius:4px;letter-spacing:0.05em; }
-  .project p{font-size:14px;color:var(--ink-soft);line-height:1.6}
+  /* Engineering: ruled blocks, same language as Beyond the Code */
+  .proj-category{margin-bottom:56px}
+  .proj-category > h3{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:400;letter-spacing:0.25em;line-height:1.6;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .proj-category > h3::before{content:'';width:32px;height:1px;background:var(--teal);flex-shrink:0;}
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px}
+  .project{padding:26px 0 34px;border-top:1px solid var(--line);}
+  .project.featured{grid-column:1 / -1}
+  .project .status,.project .num{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--teal);margin:0 18px 12px 0;}
+  .project h3{font-size:22px;line-height:1.2;margin-bottom:10px}
+  .project p{font-size:14px;color:var(--ink-soft);line-height:1.7;max-width:78ch}
   .project p + p{margin-top:12px}
   .project p a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(212,165,72,0.4)}
   .project p a:hover{border-bottom-color:var(--gold)}
-  .project .status{ position:absolute;top:24px;right:24px; font-family:'IBM Plex Mono',monospace;font-size:10px; color:var(--teal);letter-spacing:0.1em; }
-  .project.featured{grid-column:1 / -1;border-color:rgba(212,165,72,0.22);}
-  .project.featured::before{transform:scaleX(1);opacity:0.6}
-  .project.featured:hover::before{opacity:1}
-  .project.featured p{max-width:78ch}
-  .proj-links{display:flex;flex-wrap:wrap;gap:8px 24px}
-  @media (max-width:640px){ .project.featured .status{position:static;margin-bottom:10px} }
-  .proj-category { margin-bottom: 40px; }
-  .proj-category > h3 { font-family: 'IBM Plex Mono',monospace; font-size:14px; color:var(--gold); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:20px; border-left:3px solid var(--gold); padding-left:12px; }
+  .project .stack{display:flex;flex-wrap:wrap;gap:4px 0;margin-top:16px;}
+  .project .stack span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .project .stack span:not(:last-child)::after,.skill-tag:not(:last-child)::after{content:'·';margin:0 9px;color:var(--gold);}
+  .proj-links{display:flex;flex-wrap:wrap;gap:0 24px}
+  .proj-links .pub-link{margin-left:0}
 
-  .skills-container { display: flex; flex-direction: column; gap: 24px; }
-  .skill-row { display: flex; gap: 40px; align-items: flex-start; padding: 28px 0; border-bottom: 1px solid var(--line); }
-  .skill-row:last-child { border-bottom: none; }
-  .skill-cat-title { width: 220px; flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; color: var(--gold); font-size: clamp(11px, 1.5vw, 13px); text-transform: uppercase; letter-spacing: 0.1em; padding-top: 10px; display: flex; align-items: center; gap: 10px; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
-  .skill-tag { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-soft); transition: all .25s; cursor: default; background: color-mix(in srgb, var(--surface) 80%, transparent); }
-  .skill-tag:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); background: rgba(212,165,72,0.05); }
-  .skill-tag.primary { color: var(--gold-soft); border-color: rgba(212,165,72,0.3); }
+  .skills-container{border-top:1px solid var(--line)}
+  .skill-row{display:flex;gap:40px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);}
+  .skill-row:last-child{border-bottom:none}
+  .skill-cat-title{width:220px;flex-shrink:0;font-family:'IBM Plex Mono',monospace;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:0.1em;display:flex;align-items:center;gap:10px;}
+  .skill-cat-title i{width:16px;text-align:center;opacity:0.8}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:4px 0;flex:1;}
+  .skill-tag{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--ink-soft);}
+  .skill-tag.primary{color:var(--ink)}
 
   .file-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 5vh 5vw; }
   .file-modal-overlay.active { display: flex; animation: fadeIn .2s ease; }
@@ -348,16 +402,26 @@
   .explorer-header { padding: 16px 24px; background: var(--bg-2); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
   .explorer-header .dots { display: flex; gap: 6px; }
   .explorer-header .dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+  .explorer-search { display: flex; align-items: center; gap: 12px; padding: 0 24px; border-bottom: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .explorer-search input { flex: 1; min-width: 0; padding: 14px 0; border: none; background: none; color: var(--ink); font-family: inherit; font-size: 13px; outline: none; }
+  .explorer-search input::placeholder { color: var(--muted); opacity: 1; }
+  .explorer-search:focus-within { box-shadow: inset 0 -1px 0 var(--gold); }
+  .explorer-search span { white-space: nowrap; }
+  .library-empty { padding: 24px 30px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+  .explorer-wrap [hidden] { display: none; }
   .explorer-body { padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
   .tree-folder { margin-bottom: 8px; }
   .tree-folder-header { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px 10px; border-radius: 6px; transition: background 0.2s; background: none; border: none; color: inherit; font-family: inherit; font-size: inherit; text-align: left; width: 100%; }
   .tree-folder-header:hover { background: rgba(212,165,72,0.05); }
   .tree-folder-header .toggle-icon { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
-  .tree-folder.expanded > .tree-folder-header .toggle-icon { transform: rotate(90deg); }
+  .explorer-body:not(.searching) .tree-folder.expanded > .tree-folder-header .toggle-icon,
+  .tree-folder.search-open > .tree-folder-header .toggle-icon { transform: rotate(90deg); }
   .tree-folder-header .folder-icon { color: var(--gold-soft); }
   .tree-folder-header span { color: var(--ink); }
   .tree-children { margin-left: 24px; border-left: 1px dashed var(--line); padding-left: 12px; margin-top: 4px; display: none; }
-  .tree-folder.expanded > .tree-children { display: block; }
+  /* While searching, folders open by match; what the visitor had open comes back when the search is cleared */
+  .explorer-body:not(.searching) .tree-folder.expanded > .tree-children,
+  .tree-folder.search-open > .tree-children { display: block; }
   .tree-file { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; color: var(--ink-soft); text-decoration: none; transition: all 0.2s; cursor: pointer; background: none; border: none; font-family: inherit; font-size: inherit; text-align: left; width: 100%; }
   .tree-file:hover { background: rgba(212,165,72,0.05); color: var(--gold); }
   .tree-file .file-icon { font-size: 14px; }
@@ -451,16 +515,16 @@
   .drawer-overlay.active{opacity:1;pointer-events:auto}
 
   @media (max-width:1024px){
-    .hero-grid,.about-grid,.research-grid,.projects-grid,.skills-grid,.edu-grid,.beyond-grid{grid-template-columns:1fr;gap:40px}
+    .hero-grid,.about-grid,.research-grid,.skills-grid,.edu-grid,.beyond-grid{grid-template-columns:1fr;gap:40px} .projects-grid{grid-template-columns:1fr}
     .nav-links{display:none} .menu-toggle{display:block}
-    .pub-card{grid-template-columns:1fr;gap:20px} .pub-status{justify-self:start}
+    .pub-card{grid-template-columns:1fr;gap:10px} .pub-status{justify-self:start}
     section{padding:80px 5vw} .hero{padding-top:100px; min-height: auto; padding-bottom: 80px;}
     .hero h1{font-size:clamp(52px, 13vw, 120px);}
     .research-row { flex-direction: column; align-items: flex-start; gap: 8px; }
     .r-title, .r-desc { text-align: left; width: 100%; }
     .file-modal { height: 100vh; max-width: 100%; border-radius: 0; }
-    .skill-row { flex-direction: column; gap: 16px; } .skill-cat-title { width: 100%; padding-top: 0; font-size: clamp(10px, 2vw, 13px); }
-    .timeline { padding-left: 30px; } .tl-item::before { left: -30px; } .tl-item::after { left: -22px; width: 18px; }
+    .skill-row { flex-direction: column; gap: 10px; } .skill-cat-title { width: 100%; }
+    .timeline { padding-left: 30px; } .tl-item::before { left: -30px; } .tl-item::after { left: -13px; width: 8px; }
 
     /* Hero Mobile Reorganization */
     .hero-grid { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
@@ -483,6 +547,7 @@
     /* Discreet Hero Links on Mobile */
     .hero-links { gap: 14px 20px; }
     .hero-links a { font-size: 14px; }
+    .explorer-search input { font-size: 16px; }
   }
   @media (max-width: 480px) {
     section { padding: 60px 6vw; } h2 { font-size: 32px; margin-bottom: 30px; } .hero h1 { font-size: 15vw; }
@@ -490,10 +555,37 @@
     .brand { font-size: 15px; gap: 6px; }
     .edu-head { flex-direction: column; align-items: flex-start; gap: 4px; }
     .edu-meta { flex-direction: row; align-items: center; gap: 10px; }
-    .project { padding: 24px; } .project h3 { font-size: 20px; }
-    .file-modal-header { flex-direction: column; align-items: flex-start; gap: 10px; } .file-modal-name { font-size: 12px; }
+    .project h3 { font-size: 20px; }
+    .explorer-header .dots, .explorer-header .dots ~ :last-child { display: none; }
+    .explorer-header { padding: 14px 24px; }
+    /* File preview: name and X on the first line, the other buttons below */
+    .file-modal-header { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 16px; position: relative; }
+    .file-modal-name { font-size: 12px; line-height: 36px; max-width: 100%; padding-right: 48px; }
+    .file-modal-actions { gap: 8px; }
+    .btn-modal { padding: 8px 11px; white-space: nowrap; } .btn-modal-close { padding: 8px; }
+    .btn-modal:not(.btn-modal-close) i { display: none; }
+    .btn-modal-close { position: absolute; top: 14px; right: 16px; }
     .hero-links { gap: 12px 18px; }
     .hero-links a { font-size: 13px; }
+  }
+
+  /* Printing / saving as PDF: print everything, including sections that haven't scrolled into view yet.
+     Always uses the light colours, on white. Nothing here affects the screen. */
+  @media print{
+    :root,[data-theme]{
+      --bg:#ffffff; --bg-2:#ffffff; --surface:#ffffff; --surface-2:#ffffff;
+      --ink:#1a1f2c; --ink-soft:#3c4252; --muted:#6d6758;
+      --line:rgba(26,31,44,0.1); --line-strong:rgba(26,31,44,0.2);
+      --gold:#86611b; --gold-soft:#8a6418; --teal:#2c5868; --rust:#a14a2e; --green:#1a8a7c; --green-soft:#2aaa9c;
+    }
+    *{transition:none!important}
+    .reveal{opacity:1!important;transform:none!important}
+    #bgCanvas,.canvas-mask,.grain,.progress-bar,nav.top,.mobile-drawer,.drawer-overlay,.cmd-overlay,.file-modal-overlay,.explorer-search,.hero .role-line .cursor,.scroll-cue,.filters{display:none!important}
+    section{padding:28px 0} .hero{min-height:0;padding:0 0 28px}
+    .pub-abstract{max-height:none;margin-top:14px}
+    .pub-card,.project,.beyond-card{break-inside:avoid} .eyebrow,h2,h3{break-after:avoid;break-inside:avoid}
+    .about-portrait{box-shadow:none;max-width:200px} .about-portrait::after{display:none} .portrait-img{filter:none;transform:none}  /* the filter prints as an empty box */
+    @page{margin:16mm 14mm}
   }
 </style>
 </head>
@@ -511,6 +603,7 @@
       <div class="file-modal-actions">
         <a href="#" id="fileModalDownload" download class="btn-modal"><i class="fas fa-download"></i> Download</a>
         <a href="#" id="fileModalOpen" target="_blank" class="btn-modal"><i class="fas fa-external-link-alt"></i> Open</a>
+        <button type="button" id="fileModalCopy" class="btn-modal"><i class="fas fa-link"></i> <span>Copy link</span></button>
         <button onclick="closeFileModal()" class="btn-modal btn-modal-close" aria-label="Close preview"><i class="fas fa-times"></i></button>
       </div>
     </div>
@@ -695,7 +788,7 @@
               <div class="edu-name">BSc in Mathematics</div>
               <div class="edu-date">2020 — 2024</div>
               <div class="edu-school">National and Kapodistrian University of Athens</div>
-              <div class="edu-gpa">GPA: 8.9/10</div>
+              <div class="edu-gpa">GPA: 8.8/10</div>
               <div class="edu-details">
                 <strong>Direction:</strong> Applied Mathematics <br>
                 <strong>Concentration:</strong> Computational Mathematics
@@ -771,7 +864,7 @@
         </div>
         <div class="tl-item reveal" data-cat="research">
           <div class="tl-date">Jun 2025 — Jan 2026</div>
-          <div class="tl-title">Graduate Research Fellow</div>
+          <div class="tl-title">Intern Researcher (Graduate position)</div>
           <div class="tl-org">Archimedes Research Unit · Athena Research Center</div>
           <div class="tl-desc">
             <ul>
@@ -787,7 +880,7 @@
         <div class="tl-item reveal" data-cat="teaching">
           <div class="tl-date">2021 — 2026</div>
           <div class="tl-title">University Teaching Assistant</div>
-          <div class="tl-org">National & Kapodistrian University of Athens · Dept. of Mathematics</div>
+          <div class="tl-org">National and Kapodistrian University of Athens · Dept. of Mathematics</div>
           <div class="tl-desc">
             <ul>
               <li>Conducted undergraduate laboratory sessions for the mandatory Computer Science I course.</li>
@@ -815,9 +908,12 @@
           <div class="pub-authors">Vasileios Nakos, Hung Q. Ngo, <span class="me">Andreas Panayi</span></div>
           <div class="pub-venue">Proc. ACM Manag. Data (PACMMOD) 4(5) · SIGMOD/PODS 2027</div>
           <div class="pub-abstract">
-            Introduces a novel unbalanced supersaturation approach to enumerate even cycles faster than permitted by the submodular-width barrier, yielding optimal output-sensitive algorithms for a broad class of graph queries. This connects graph algorithms with database-theoretic enumeration beyond the submodular-width barrier. To be presented at PODS 2027, the premier venue for database theory.
-            <a href="https://doi.org/10.1145/3850140" target="_blank" class="pub-link">View on ACM DL →</a>
-            <a href="https://arxiv.org/abs/2605.30564" target="_blank" class="pub-link">View on arXiv →</a>
+            Gives the state-of-the-art algorithm for listing all 2k-cycles in an m-edge graph, surpassing both the 1997 bound of Alon, Yuster and Zwick, for every k ≥ 3, and the submodular-width barrier. The key ingredient is an asymmetric supersaturation result for even cycles. To be presented at PODS 2027.
+            <div class="proj-links">
+              <a href="https://doi.org/10.1145/3850140" target="_blank" class="pub-link">View on ACM DL →</a>
+              <a href="https://arxiv.org/abs/2605.30564" target="_blank" class="pub-link">View on arXiv →</a>
+              <button type="button" class="pub-link" data-bibtex="pods2027">Copy BibTeX</button>
+            </div>
           </div>
         </div>
         <div class="pub-status accepted">Published · PODS 2027</div>
@@ -827,22 +923,25 @@
         <div>
           <div class="pub-title">Faster Even-Cycle Listing via Unbalanced Supersaturation <i class="fas fa-plus expand-icon"></i></div>
           <div class="pub-authors"><span class="me">Andreas Panayi</span></div>
-          <div class="pub-venue">National & Kapodistrian University of Athens · Pergamos</div>
+          <div class="pub-venue">National and Kapodistrian University of Athens · Pergamos</div>
           <div class="pub-abstract">
             Examines the fundamental problem of listing even-length cycles in simple graphs and hypergraphs. It surveys the extremal graph theory landscape of even cycles alongside the algorithmic side of listing them. It proves a weaker but tractable version of the Unbalanced Supersaturation Conjecture and combines the existing DKS and WW frameworks to derive state-of-the-art running times for listing even cycles C<sub>2k</sub> for arbitrary k ≥ 3. The work then extends to hypergraphs, giving state-of-the-art algorithms for the anchored listing problem, and closes with open problems and directions for future research.
-            <a href="https://pergamos.lib.uoa.gr/en/item/uoadl:5402752" target="_blank" class="pub-link">View on Pergamos →</a>
+            <div class="proj-links">
+              <a href="https://pergamos.lib.uoa.gr/en/item/uoadl:5402752" target="_blank" class="pub-link">View on Pergamos →</a>
+              <button type="button" class="pub-link" data-bibtex="thesis">Copy BibTeX</button>
+            </div>
           </div>
         </div>
-        <div class="pub-status accepted">Accepted · Pergamos 2026</div>
+        <div class="pub-status accepted">MSc thesis · 2026</div>
       </div>
 
       <div class="pub-card reveal">
         <div>
-          <div class="pub-title">Beyond the Unbalanced Supersaturation Conjecture: Lossy Supersaturation <i class="fas fa-plus expand-icon"></i></div>
+          <div class="pub-title">On Listing Even Length Cycles <i class="fas fa-plus expand-icon"></i></div>
           <div class="pub-authors">Vasileios Nakos, Hung Q. Ngo, <span class="me">Andreas Panayi</span></div>
           <div class="pub-venue">Expected to be submitted to an A* computer science conference</div>
           <div class="pub-abstract">
-            Extremal graph theory and fine-grained algorithms on even-length cycles. The paper is currently being written.
+            Fine-grained algorithms for listing even-length cycles in graphs. Working title; the paper is currently being written.
           </div>
         </div>
         <div class="pub-status writing">In Writing</div>
@@ -850,11 +949,23 @@
 
       <div class="pub-card reveal">
         <div>
-          <div class="pub-title">An Autonomous Reconfiguration Agent for Dynamic Distributed Shared Memory <i class="fas fa-plus expand-icon"></i></div>
+          <div class="pub-title">On the Unbalanced Supersaturation Conjecture <i class="fas fa-plus expand-icon"></i></div>
+          <div class="pub-authors">Vasileios Nakos, Hung Q. Ngo, <span class="me">Andreas Panayi</span></div>
+          <div class="pub-venue">Expected to be submitted to an A* computer science conference</div>
+          <div class="pub-abstract">
+            Extremal graph theory of even-length cycles, centred on the Unbalanced Supersaturation Conjecture. Working title; the paper is currently being written.
+          </div>
+        </div>
+        <div class="pub-status writing">In Writing</div>
+      </div>
+
+      <div class="pub-card reveal">
+        <div>
+          <div class="pub-title">On Self-Reconfiguration of a DSM Mesh Network <i class="fas fa-plus expand-icon"></i></div>
           <div class="pub-authors"><span class="me">Andreas Panayi</span> · Algolysis Ltd</div>
           <div class="pub-venue">Applied paper · Expected to be submitted to a workshop</div>
           <div class="pub-abstract">
-            Presents an algorithm, run as an agent, that manages the nodes of a dynamic distributed shared memory system and carries out reconfiguration automatically. The agent decides when to reconfigure as nodes join, leave, or fail, and how to execute the reconfiguration. Part of my research and engineering work at Algolysis Ltd. Working title; the paper is currently being written.
+            Presents an algorithm, run as an agent, that manages the nodes of a distributed shared memory (DSM) mesh network and carries out reconfiguration automatically. The agent decides when to reconfigure as nodes join, leave, or fail, and how to execute the reconfiguration. Part of my research and engineering work at Algolysis Ltd. Working title; the paper is currently being written.
           </div>
         </div>
         <div class="pub-status writing">In Writing</div>
@@ -868,7 +979,7 @@
       <h2 class="reveal">Engineering <span class="em">projects</span> and software implementations.</h2>
 
       <div class="proj-category reveal">
-        <h3>// Currently Working On</h3>
+        <h3>Currently Working On</h3>
         <div class="projects-grid">
           <div class="project featured">
             <div class="status">● Ongoing · 2026 — 2029</div>
@@ -908,7 +1019,7 @@
       </div>
 
       <div class="proj-category reveal">
-        <h3>// Completed Systems and Projects</h3>
+        <h3>Completed Systems and Projects</h3>
         <div class="projects-grid">
           <div class="project">
             <div class="status">● Completed</div>
@@ -929,7 +1040,7 @@
               <span>C++20</span><span>MLPack</span><span>PostgreSQL</span><span>Docker</span><span>Python</span><span>Patent</span>
             </div>
           </div>
-          <div class="project">
+          <div class="project featured">
             <div class="status">● Completed</div>
             <div class="num">/ 06</div>
             <h3>Classical Machine Learning Models</h3>
@@ -944,7 +1055,7 @@
       </div>
 
       <div class="proj-category reveal">
-        <h3>// Research & Academic Projects</h3>
+        <h3>Research & Academic Projects</h3>
         <div class="projects-grid">
           <div class="project">
             <div class="status">● Research · Paper forthcoming</div>
@@ -1036,12 +1147,10 @@
         <div class="beyond-card reveal">
           <div class="beyond-label">Athletics</div>
           <h3><i class="fas fa-running"></i>Former National Athlete · Cyprus</h3>
-          <p>I represented the Cyprus National Athletics Team in international competitions across all age categories. I am a Pancyprian champion and gold medalist in hurdles and sprint events. Though no longer competing actively, the discipline and precision from the track continue to drive my research and engineering.</p>
+          <p>Although I no longer compete, athletics was a big part of my life for many years. I specialised in the 400m hurdles, becoming Pancyprian champion and representing Cyprus with the national team in international competitions across all age categories. I also won medals, most of them gold, in the 100m, the 300m, the 110m hurdles and the 300m hurdles, as well as in the 4×100m and 4×400m relays.</p>
           <div class="medals">
-            <span class="medal"><i class="fas fa-medal"></i> 100m · Gold</span>
-            <span class="medal"><i class="fas fa-medal"></i> 300m Hurdles · Gold</span>
-            <span class="medal"><i class="fas fa-medal"></i> 400m · Gold</span>
             <span class="medal"><i class="fas fa-medal"></i> 400m Hurdles · Gold</span>
+            <span class="medal"><i class="fas fa-medal"></i> 4×100m &amp; 4×400m Relays · Medals</span>
             <span class="medal"><i class="fas fa-flag"></i> International Caps</span>
           </div>
         </div>
@@ -1072,6 +1181,12 @@
           <div>~/coursework-archive</div>
           <div><i class="fas fa-database" style="margin-right:8px"></i>manifest.json</div>
         </div>
+        <div class="explorer-search" id="librarySearchBar" hidden>
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input type="search" id="librarySearch" placeholder="Search files and folders" aria-label="Search the Library" autocomplete="off" spellcheck="false">
+          <span id="librarySearchCount" aria-live="polite"></span>
+        </div>
+        <p class="library-empty" id="libraryEmpty" hidden></p>
         <div class="explorer-body" id="explorerBody">
           <div style="padding: 20px; color: var(--muted);">Loading manifest...</div>
         </div>
@@ -1134,6 +1249,11 @@
   const fileModalDownload = document.getElementById('fileModalDownload');
   const fileModalOpen = document.getElementById('fileModalOpen');
   const fileModalBody = document.getElementById('fileModalBody');
+  const fileModalCopy = document.getElementById('fileModalCopy');
+  const librarySearchBar = document.getElementById('librarySearchBar');
+  const librarySearch = document.getElementById('librarySearch');
+  const librarySearchCount = document.getElementById('librarySearchCount');
+  const libraryEmpty = document.getElementById('libraryEmpty');
 
   let W, H, components = [];
   let roleIdx = 0, charIdx = 0, deleting = false;
@@ -1345,6 +1465,9 @@
     setTimeout(typeLoop, deleting ? 30 : 55);
   }
 
+  // Print a whole role, not whatever has been typed so far
+  window.addEventListener('beforeprint', () => { typedEl.textContent = roles[roleIdx]; });
+
   function toggleThemeAction() { setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); }
 
   function getFileIcon(filename) {
@@ -1399,10 +1522,10 @@
         const filePath = path === '.' ? file : `${path}/${file}`;
         const icon = getFileIcon(file);
         htmlStr += `
-          <button class="tree-file" data-file-path="${escapeHtml(filePath)}" data-file-name="${escapeHtml(file)}">
+          <a class="tree-file" href="${escapeHtml(fileHash(filePath))}" data-file-path="${escapeHtml(filePath)}" data-file-name="${escapeHtml(file)}">
             <i class="fas ${icon} file-icon"></i>
             <span>${escapeHtml(file)}</span>
-          </button>
+          </a>
         `;
       });
     }
@@ -1411,10 +1534,57 @@
 
   window.toggleFolder = (id) => {
     const el = document.getElementById(id);
-    if (el) el.classList.toggle('expanded');
+    if (el) el.classList.toggle(explorerBody.classList.contains('searching') ? 'search-open' : 'expanded');
   };
 
+  // Shows only files whose path contains every word typed, inside their folders
+  function filterLibrary() {
+    const words = librarySearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const searching = words.length > 0;
+    let found = 0;
+    explorerBody.querySelectorAll('.tree-file').forEach(file => {
+      const path = file.dataset.filePath.toLowerCase();
+      file.hidden = !words.every(word => path.includes(word));
+      if (!file.hidden) found++;
+    });
+    explorerBody.querySelectorAll('.tree-folder').forEach(folder => {
+      const hasMatch = folder.querySelector('.tree-file:not([hidden])') !== null;
+      folder.hidden = searching && !hasMatch;
+      folder.classList.toggle('search-open', searching && hasMatch);
+    });
+    explorerBody.classList.toggle('searching', searching);
+    explorerBody.hidden = searching && !found;
+    libraryEmpty.hidden = !explorerBody.hidden;
+    libraryEmpty.textContent = `Nothing in the Library matches “${librarySearch.value.trim()}”.`;
+    librarySearchCount.textContent = searching ? (found === 1 ? '1 file' : `${found} files`) : '';
+  }
+  librarySearch.addEventListener('input', filterLibrary);
+  librarySearch.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { librarySearch.value = ''; filterLibrary(); }
+  });
+
+  // Every file has its own address, #library/<path>, so it can be linked to and shared. Opening one adds a
+  // history entry, so the browser's Back button closes it instead of leaving the site.
+  function fileHash(filePath) { return '#library/' + encodePath(filePath); }
+
+  // The Library row for the file in the address bar, if there is one
+  function fileInUrl() {
+    if (!location.hash.startsWith('#library/')) return null;
+    let filePath;
+    try { filePath = decodeURIComponent(location.hash.slice('#library/'.length)); } catch (e) { return null; }
+    return Array.from(explorerBody.querySelectorAll('.tree-file')).find(el => el.dataset.filePath === filePath) || null;
+  }
+
+  // The page doesn't move behind an open file, so going back must not scroll it either: 'manual' on the entry
+  // being returned to, for as long as the file is open.
   window.openFileModal = (filePath, fileName) => {
+    history.scrollRestoration = 'manual';
+    history.pushState({ openedHere: true }, '', fileHash(filePath));
+    history.scrollRestoration = 'auto';
+    showFile(filePath, fileName);
+  };
+
+  function showFile(filePath, fileName) {
     const url = encodePath(filePath);
     fileModalName.textContent = fileName;
     fileModalDownload.href = url;
@@ -1446,13 +1616,47 @@
     } else {
       fileModalBody.innerHTML = '<div class="modal-loader">Preview not available. Use download or open in new tab.</div>';
     }
-  };
+  }
 
-  window.closeFileModal = () => {
+  function hideFile() {
     fileModal.classList.remove('active');
     fileModalBody.innerHTML = '';
     document.body.classList.remove('no-scroll');
+  }
+
+  window.closeFileModal = () => {
+    if (!fileModal.classList.contains('active')) return;
+    hideFile();
+    // Someone who arrived through a link to this file has no earlier page of ours to go back to
+    if (history.state && history.state.openedHere) history.back();
+    else history.replaceState(null, '', '#library');
   };
+
+  // Back, Forward, or a changed address: show whatever file the URL names, or none
+  window.addEventListener('popstate', () => {
+    const file = fileInUrl();
+    if (file) { showFile(file.dataset.filePath, file.dataset.fileName); return; }
+    if (fileModal.classList.contains('active')) hideFile();
+    if (history.scrollRestoration === 'manual') setTimeout(() => { history.scrollRestoration = 'auto'; }, 0);
+  });
+
+  // Page loaded from a link to a file: find it in the tree and open it
+  function openLinkedFile() {
+    if (!location.hash.startsWith('#library/')) return;
+    const file = fileInUrl();
+    if (!file) {  // moved or renamed since the link was made
+      history.replaceState(null, '', '#library');
+      document.getElementById('library').scrollIntoView({ behavior: 'instant' });
+      return;
+    }
+    for (let folder = file.closest('.tree-folder'); folder; folder = folder.parentElement.closest('.tree-folder')) {
+      folder.classList.add('expanded');
+    }
+    file.scrollIntoView({ behavior: 'instant', block: 'center' });
+    showFile(file.dataset.filePath, file.dataset.fileName);
+  }
+
+  fileModalCopy.addEventListener('click', () => copyText(location.href, fileModalCopy, fileModalCopy.querySelector('span')));
 
   fileModal.addEventListener('click', (e) => {
     if (e.target === fileModal) {
@@ -1460,11 +1664,29 @@
     }
   });
 
+  // The file tree arrives after the browser has already jumped to the #section in the URL, and pushes
+  // whatever is below the Library (Contact) further down. Put that section back in place, unless the
+  // visitor has scrolled in the meantime or a reload has returned them to somewhere above the Library.
+  let visitorScrolled = false;
+  ['wheel', 'touchmove', 'keydown'].forEach(type =>
+    window.addEventListener(type, () => { visitorScrolled = true; }, { once: true, passive: true }));
+
+  function sectionPushedByTree() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || visitorScrolled) return null;
+    if (!(explorerBody.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) return null;
+    const [navigation] = performance.getEntriesByType('navigation');
+    const returning = navigation && navigation.type !== 'navigate';
+    if (returning && explorerBody.getBoundingClientRect().top > window.innerHeight) return null;
+    return target;
+  }
+
   async function loadManifest() {
     try {
       const response = await fetch('manifest.json');
       if (!response.ok) throw new Error('Network response was not ok');
       const manifest = await response.json();
+      const pushedSection = sectionPushedByTree();
       explorerBody.innerHTML = renderNode(manifest, 0);
       document.querySelectorAll('.tree-folder').forEach(folder => {
         if (folder.parentElement.id === 'explorerBody') {
@@ -1472,6 +1694,9 @@
         }
       });
       attachTreeListeners();
+      librarySearchBar.hidden = false;
+      if (pushedSection) pushedSection.scrollIntoView({ behavior: 'instant' });
+      openLinkedFile();
     } catch (error) {
       console.error('Failed to load manifest:', error);
       explorerBody.innerHTML = '<div style="padding: 20px; color: var(--rust);">Failed to load manifest.json. Ensure it is in the root directory.</div>';
@@ -1487,12 +1712,20 @@
       }
 
       const fileBtn = e.target.closest('.tree-file');
-      if (fileBtn) {
+      if (fileBtn && !e.ctrlKey && !e.metaKey && !e.shiftKey) {  // those open the link in a new tab or window
+        e.preventDefault();
         const filePath = fileBtn.getAttribute('data-file-path');
         const fileName = fileBtn.getAttribute('data-file-name');
         openFileModal(filePath, fileName);
       }
     });
+  }
+
+  let shownCmds = [], selectedCmd = 0;
+
+  function selectCmd(index) {
+    selectedCmd = index;
+    Array.from(cmdResults.children).forEach((el, i) => el.classList.toggle('selected', i === index));
   }
 
   function renderCmds(filter = '') {
@@ -1513,15 +1746,17 @@
       { name: 'Email Andreas', icon: 'fa-paper-plane', action: () => window.location.href = 'mailto:andreaspanayi8@gmail.com', tag: 'Action' }
     ];
 
-    const filtered = commands.filter(c => c.name.toLowerCase().includes(filter.toLowerCase()));
+    shownCmds = commands.filter(c => c.name.toLowerCase().includes(filter.toLowerCase()));
     cmdResults.innerHTML = '';
-    filtered.forEach((cmd) => {
+    shownCmds.forEach((cmd, i) => {
       const div = document.createElement('div');
       div.className = 'cmd-item';
       div.innerHTML = `<i class="fas ${cmd.icon}"></i><span>${cmd.name}</span><small>${cmd.tag}</small>`;
       div.addEventListener('click', () => executeCmd(cmd));
+      div.addEventListener('mousemove', () => selectCmd(i));
       cmdResults.appendChild(div);
     });
+    selectCmd(0);
   }
 
   function executeCmd(cmd) {
@@ -1602,13 +1837,61 @@
     });
   });
 
+  const bibtex = {
+    pods2027: `@article{nakos2026listing,
+  author    = {Nakos, Vasileios and Ngo, Hung Q. and Panayi, Andreas},
+  title     = {Listing Even Cycles Faster than the Submodular-Width Barrier},
+  journal   = {Proceedings of the ACM on Management of Data},
+  volume    = {4},
+  number    = {5},
+  articleno = {305},
+  numpages  = {21},
+  year      = {2026},
+  month     = nov,
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3850140},
+  url       = {https://doi.org/10.1145/3850140}
+}`,
+    // Author name as printed on the thesis and in the Pergamos record
+    thesis: `@mastersthesis{panagi2026faster,
+  author = {Panagi, Antreas},
+  title  = {Faster Even-Cycle Listing via Unbalanced Supersaturation},
+  school = {National and Kapodistrian University of Athens},
+  year   = {2026},
+  url    = {https://pergamos.lib.uoa.gr/en/item/uoadl:5402752}
+}`
+  };
+
+  // Copies text and says so on the button (or on `label`, a part of it) for a moment
+  async function copyText(text, button, label = button) {
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.cssText = 'position:fixed;top:0;opacity:0';
+      button.after(area);
+      area.select();
+      copied = document.execCommand('copy');
+      area.remove();
+      button.focus();
+    }
+    label.dataset.label = label.dataset.label || label.textContent;
+    label.textContent = copied ? 'Copied' : 'Copy failed';
+    clearTimeout(button.copyTimer);
+    button.copyTimer = setTimeout(() => { label.textContent = label.dataset.label; }, 2000);
+  }
+  document.querySelectorAll('[data-bibtex]').forEach(btn =>
+    btn.addEventListener('click', () => copyText(bibtex[btn.dataset.bibtex], btn)));
+
   // Publication cards expand on click / Enter / Space. Links inside a card (ACM DL, arXiv, ...)
   // must keep working on their own: they don't toggle the card, and Enter on them still opens them.
   // While a card is collapsed its links are hidden, so they're taken out of the Tab order.
   function setPubExpanded(card, expanded) {
     card.classList.toggle('expanded', expanded);
     card.setAttribute('aria-expanded', String(expanded));
-    card.querySelectorAll('.pub-abstract a').forEach(a => {
+    card.querySelectorAll('.pub-abstract a, .pub-abstract button').forEach(a => {
       if (expanded) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
     });
   }
@@ -1617,7 +1900,7 @@
     card.setAttribute('tabindex', '0');
     setPubExpanded(card, false);
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       setPubExpanded(card, !card.classList.contains('expanded'));
     });
     card.addEventListener('keydown', (e) => {
@@ -1655,6 +1938,20 @@
     }
   });
   cmdInput.addEventListener('input', (e) => renderCmds(e.target.value));
+  cmdInput.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Tab') { e.preventDefault(); return; }  // the input is the palette's only field; don't tab into the page behind
+    if (!shownCmds.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const step = e.key === 'ArrowDown' ? 1 : -1;
+      selectCmd((selectedCmd + step + shownCmds.length) % shownCmds.length);
+      cmdResults.children[selectedCmd].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      executeCmd(shownCmds[selectedCmd]);
+    }
+  });
 
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {

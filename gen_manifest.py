@@ -9,6 +9,7 @@ IGNORE_DIRS = {
     ".git", ".github", ".meta", "__pycache__",   # (originals)
     ".idea", ".vscode",                           # editor folders
     "old_html",                                   # archived page versions (untracked, not published)
+    "fonts",                                      # the site's own fonts and icons
 }
 
 # Exact filenames to skip. Only real OS junk here now — everything else
